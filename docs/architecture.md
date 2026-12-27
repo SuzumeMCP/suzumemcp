@@ -98,10 +98,12 @@
 * **APT（Debian / Ubuntu系）**:
   * `.deb` 本体は `SuzumeMCP/suzumemcp` の Releases にアップロードし、`SuzumeMCP/apt` の `gh-pages` には `Packages.gz` 等のインデックスと `gpg.key` のみ配置する。
   * ディストリビューション（スイート）を `stable` と `prerelease` に分け、`Release` / `InRelease` にGPG署名する。
+  * **公開鍵の取得元（Bot Fight Mode 403 回避）**: 導入コマンドで `curl` を使う場合は、`https://raw.githubusercontent.com/SuzumeMCP/apt/gh-pages/gpg.key`（GitHub 直リンク）を参照する。
   * `Packages` ファイル内の `Filename:` は `pool/<tag>/<debファイル名>` の相対パスで出力し、Cloudflareの302リダイレクト経由で GitHub Releases 上の `.deb` 実体を取得させる。
 * **DNF / RPM（Fedora / RHEL系）**:
   * `.rpm` 本体は `SuzumeMCP/suzumemcp` の Releases にアップロードし、`SuzumeMCP/rpm` の `gh-pages` には `repodata/` メタデータと `gpg.key` のみ配置する。
   * **パッケージ本体へのGPG署名（必須）**: `gpgcheck=1` を有効にするため、Releasesにアップロードする前に必ず **`rpm --addsign <file>.rpm`（または `rpmsign --addsign`）で `.rpm` ファイル自体にGPG署名を埋め込む**こと。
+  * **公開鍵の取得元（Bot Fight Mode 403 回避）**: `.repo` の `gpgkey=` は `https://raw.githubusercontent.com/SuzumeMCP/rpm/gh-pages/gpg.key`（GitHub 直リンク）を参照する。
   * **メタデータ生成**: `/stable/` と `/prerelease/` の2ディレクトリをそれぞれ `createrepo_c --location-prefix="https://github.com/SuzumeMCP/suzumemcp/releases/download/<tag>"` で生成し、`repodata/repomd.xml` にもGPG離脱署名（`repomd.xml.asc`）を付与する。
 * **AUR（Arch Linux）**:
   * 安定版パッケージ: `suzumemcp-bin`
