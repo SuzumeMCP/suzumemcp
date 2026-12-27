@@ -1,0 +1,111 @@
+# SuzumeMCP プロジェクト構成・リリース・配布アーキテクチャ確定仕様（最終版）
+
+（2026-12-27 確定・Workers 不要構成）
+
+> この文書は `SuzumeMCP/suzumemcp` におけるアーキテクチャの確定仕様です。実装・配布・CI はこの仕様に従います。
+
+## 1. プロジェクト基本情報・命名規則
+
+* **Organization名**: `SuzumeMCP`（ハイフンなし・パスカルケース統一）
+* **メインリポジトリ**: `SuzumeMCP/suzumemcp`（小文字統一）
+* **公式エントリURL**: `https://suzumemcp.dttjp.com`
+  * ※将来 `suzumemcp.org` 取得時は、`suzumemcp.dttjp.com/*` を `https://suzumemcp.org/$1` へ **301恒久リダイレクト** して無停止移行する。
+* **パッケージ / アプリ識別子**: `com.dttjp.suzumemcp`（将来 `.org` 取得時は `org.suzumemcp` を検討）
+
+## 2. リポジトリ構成（SuzumeMCP Organization配下）
+
+* **`.github`**: Organizationトップ画面（`profile/README.md`）および全リポ共通のIssue/PRテンプレート。
+* **`suzumemcp`**: プロジェクト統括・総合案内・**安定版（Stable）および準安定版（PreRelease）の統合リリース窓口**（全バイナリ・`.deb`・`.rpm`・`.apk`・`.exe` の実体保管庫）。
+* **`core`**: コアエンジン・共通プロトコル実装（言語移行時は隣に `core-<新言語>` を立て、切替日に旧リポを `core-<旧言語>` へリネーム＆Archive）。
+* **`web` / `android` / `apple` / `browser`**: 各OS・プラットフォーム向けクライアント。
+* **`plugins`**: 公式＆サードパーティ製プラグインの目次・レジストリ（`registry.json` / README一覧）。
+* **`plugin-xxx`**: 個別プラグインリポジトリ。
+* **`suzumemcp.github.io`**: LP兼ドキュメントサイト（Astro Starlight 等で **GitHub Pages** にデプロイし、カスタムドメイン `suzumemcp.dttjp.com` のルート `/` に公開）。自動更新用JSON（`/update/*.json`）もここに配置。
+* **`apt`**: Debian/Ubuntu系APTの**インデックス（`Packages.gz`, `InRelease`）と公開鍵のみ**を配信するリポジトリ（GitHub Pages 有効化により自動で `suzumemcp.dttjp.com/apt/` にマウント）。
+* **`rpm`**: Fedora/RHEL系DNFの**インデックス（`repodata/`）と公開鍵のみ**を配信するリポジトリ（GitHub Pages 有効化により自動で `suzumemcp.dttjp.com/rpm/` にマウント）。
+* **Homebrew tap / AUR**: それぞれ専用リポジトリ（`homebrew-tap` 等）および `aur.archlinux.org` にて管理。
+
+> 注: `android` / `apple` / `browser` / `plugin-xxx` / `homebrew-tap` は開発開始時に追加します。
+
+## 3. GitHub Projects 運用設計
+
+* **メインProject**: `suzumemcp`（統括）、`core`、`web`、`android`、`apple`、`browser` のIssue/PRを1つのProjectに集約（ロードマップ／ボード／リポジトリ別テーブルのビュー分け）。
+* **プラグイン管理**: `plugin-xxx` は原則「プラグイン専用Project」に分離。Coreの仕様変更に伴う追従タスク発生時のみ、メイン側の親Issue（Tracking Issue）から各プラグインの追従Issueをサブタスクとして紐づける。
+* **配布・Web系**: `suzumemcp.github.io` / `apt` / `rpm` は自動CI中心のためメイン開発ボードには混ぜず、個別Issueまたは別Projectで管理。
+
+## 4. 3段階リリース階層ポリシー
+
+1. **安定版（Stable）**
+   * **公開場所**: `SuzumeMCP/suzumemcp` の通常 Release（例: `v1.0.0`）
+   * **対象**: 全コンポーネントの整合性が取れた一般向け正式版。自動更新（Stable）・APT・DNF・AUR（安定版）の対象。
+2. **準安定版（PreRelease）**
+   * **公開場所**: `SuzumeMCP/suzumemcp` の Pre-release（例: `v1.1.0-rc.1`）
+   * **対象**: 新機能テスト用の先行統合ビルド。自動更新（PreRelease）・APT・DNF・AUR（ベータ版）の対象。
+3. **実験版・開発版（Alpha / Nightly）**
+   * **公開場所**: `core` / `web` / `android` など**各個別リポジトリの Releases**（例: `v1.1.0-alpha.1`）
+   * **対象**: 単体コンポーネントの実験ビルド。自動更新やパッケージリポジトリには流さず手動ダウンロードのみ。
+
+## 5. ホスティング＆配信ルーティング（GitHub Pages + Cloudflare プロキシ＆302・Workers不要）
+
+`suzumemcp.dttjp.com` のDNS（CNAME）を `suzumemcp.github.io` に向けて **Cloudflare プロキシ（オレンジ雲）を有効化**（SSL/TLS モードは必ず **`Full (strict)`**）し、軽量ファイルは GitHub Pages（＋CFキャッシュ）、重いバイナリ・パッケージ実体はすべて `SuzumeMCP/suzumemcp` の Releases から配信する。
+
+| パス構成 | 配信元・ルーティング仕様 |
+| :--- | :--- |
+| `suzumemcp.dttjp.com/` | **GitHub Pages**（`SuzumeMCP/suzumemcp.github.io` を `actions/deploy-pages` でデプロイ） |
+| `suzumemcp.dttjp.com/update/stable.json`<br>`suzumemcp.dttjp.com/update/prerelease.json` | **GitHub Pages**（`suzumemcp.github.io` の `public/update/` にCIで自動生成して配置。JSON内のURLは GitHub Releases のバイナリ直リンクを指す） |
+| `suzumemcp.dttjp.com/apt/dists/*`<br>`suzumemcp.dttjp.com/apt/gpg.key` | **GitHub Pages**（`SuzumeMCP/apt` の `Packages.gz` / `InRelease` と公開鍵のみ配信） |
+| `suzumemcp.dttjp.com/apt/pool/*` | **Cloudflare Redirect Rule（302一時リダイレクト / 無料・無制限）** で GitHub Releases の `.deb` 実体へ転送<br>・一致条件: `suzumemcp.dttjp.com/apt/pool/*`<br>・転送先（302）: `https://github.com/SuzumeMCP/suzumemcp/releases/download/${1}` |
+| `suzumemcp.dttjp.com/rpm/stable/repodata/*`<br>`suzumemcp.dttjp.com/rpm/prerelease/repodata/*`<br>`suzumemcp.dttjp.com/rpm/gpg.key` | **GitHub Pages**（`SuzumeMCP/rpm` の `repodata/` メタデータのみ配信。`createrepo_c --location-prefix` により `.rpm` 実体は GitHub Releases へ直リンクされるためリダイレクト不要） |
+
+※重要: GitHub Releases へのリダイレクト・直リンク先には `releases/latest/` を使わず、必ずタグ名を含む `releases/download/<tag>/` を使用すること（PreRelease対応およびAPTのSHA256ハッシュ整合防止のため）。
+
+## 6. バイナリ内蔵自動更新の仕様
+
+* **参照エンドポイント**:
+  * 安定版チャンネル: `https://suzumemcp.dttjp.com/update/stable.json`
+  * 準安定版チャンネル: `https://suzumemcp.dttjp.com/update/prerelease.json` および `stable.json` の両方を確認し、SemVer比較で新しい方を採用する（`rc` から正式版へ自動移行できるようにするため）。
+* **JSONスキーマ仕様（`url` はすべて GitHub Releases のアセット直リンク）**:
+
+```json
+{
+  "channel": "stable",
+  "version": "1.0.0",
+  "published_at": "2026-12-27T00:00:00Z",
+  "release_notes_url": "https://github.com/SuzumeMCP/suzumemcp/releases/tag/v1.0.0",
+  "assets": {
+    "linux-amd64": {
+      "url": "https://github.com/SuzumeMCP/suzumemcp/releases/download/v1.0.0/suzumemcp-linux-amd64",
+      "sha256": "<SHA256_HASH>"
+    },
+    "linux-arm64": {
+      "url": "https://github.com/SuzumeMCP/suzumemcp/releases/download/v1.0.0/suzumemcp-linux-arm64",
+      "sha256": "<SHA256_HASH>"
+    },
+    "windows-amd64": {
+      "url": "https://github.com/SuzumeMCP/suzumemcp/releases/download/v1.0.0/suzumemcp-windows-amd64.exe",
+      "sha256": "<SHA256_HASH>"
+    },
+    "android": {
+      "url": "https://github.com/SuzumeMCP/suzumemcp/releases/download/v1.0.0/suzumemcp-android.apk",
+      "sha256": "<SHA256_HASH>"
+    }
+  }
+}
+```
+
+## 7. パッケージマネージャ（APT / DNF / AUR）の2系統運用と実装注意点
+
+* **APT（Debian / Ubuntu系）**:
+  * `.deb` 本体は `SuzumeMCP/suzumemcp` の Releases にアップロードし、`SuzumeMCP/apt` の `gh-pages` には `Packages.gz` 等のインデックスと `gpg.key` のみ配置する。
+  * ディストリビューション（スイート）を `stable` と `prerelease` に分け、`Release` / `InRelease` にGPG署名する。
+  * `Packages` ファイル内の `Filename:` は `pool/<tag>/<debファイル名>` の相対パスで出力し、Cloudflareの302リダイレクト経由で GitHub Releases 上の `.deb` 実体を取得させる。
+* **DNF / RPM（Fedora / RHEL系）**:
+  * `.rpm` 本体は `SuzumeMCP/suzumemcp` の Releases にアップロードし、`SuzumeMCP/rpm` の `gh-pages` には `repodata/` メタデータと `gpg.key` のみ配置する。
+  * **パッケージ本体へのGPG署名（必須）**: `gpgcheck=1` を有効にするため、Releasesにアップロードする前に必ず **`rpm --addsign <file>.rpm`（または `rpmsign --addsign`）で `.rpm` ファイル自体にGPG署名を埋め込む**こと。
+  * **メタデータ生成**: `/stable/` と `/prerelease/` の2ディレクトリをそれぞれ `createrepo_c --location-prefix="https://github.com/SuzumeMCP/suzumemcp/releases/download/<tag>"` で生成し、`repodata/repomd.xml` にもGPG離脱署名（`repomd.xml.asc`）を付与する。
+* **AUR（Arch Linux）**:
+  * 安定版パッケージ: `suzumemcp-bin`
+  * 準安定版パッケージ: `suzumemcp-beta-bin`（`provides=('suzumemcp')`, `conflicts=('suzumemcp')` を指定）
+  * **バージョン表記変換ルール（重要）**: AURの `pkgver` 仕様上ハイフン（`-`）が使用できないため、Gitタグ（例: `v1.2.3-rc.4`）から先頭の `v` を除いた上で **ハイフンを除去（またはアンダースコア変換）して `pkgver=1.2.3rc.4`（または `1.2.3rc4`）** に変換する。
+  * ダウンロードURL（`source`）側で元のGitタグを参照できるよう、`PKGBUILD` 内に `_tag="v1.2.3-rc.4"` のような専用変数を定義して `https://github.com/SuzumeMCP/suzumemcp/releases/download/${_tag}/...` を指すようにする。
+  * リリース時の GitHub Actions から `PKGBUILD` と `.SRCINFO` の `_tag` / `pkgver` / `sha256sums` を自動更新してAURへpushする。

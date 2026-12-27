@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "status": "template",
+  "channel": "stable",
+  "version": null,
+  "tag": null,
+  "published_at": null,
+  "release_notes_url": null,
+  "components": {
+    "core": {
+      "version": null,
+      "commit": null,
+      "sha256": null
+    },
+    "web": {
+      "version": null,
+      "commit": null,
+      "sha256": null
+    }
+  },
+  "assets": {},
+  "note": "Template only — no release has been published yet. Filled by the release workflow when a Stable or PreRelease is published on SuzumeMCP/suzumemcp."
+}
