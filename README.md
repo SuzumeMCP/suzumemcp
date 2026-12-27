@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/SuzumeMCP/.github/main/assets/suzumemcp-banner.png" width="100%" alt="SuzumeMCP" />
+</p>
+
 # SuzumeMCP
 
 **SuzumeMCP** の総合案内・仕様・**統合リリース窓口（Stable / PreRelease）** を担うアンブレラリポジトリです。
