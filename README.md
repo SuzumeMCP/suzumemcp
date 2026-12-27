@@ -2,31 +2,43 @@
   <img src="https://raw.githubusercontent.com/SuzumeMCP/.github/main/assets/suzumemcp-banner.png" width="100%" alt="SuzumeMCP" />
 </p>
 
-# SuzumeMCP
+<h1 align="center">SuzumeMCP</h1>
+<p align="center"><b>🏠 suzumemcp — 総合案内・アーキテクチャ仕様・API 定義・統合リリース窓口（Stable / PreRelease）</b></p>
 
-**SuzumeMCP** の総合案内・仕様・**統合リリース窓口（Stable / PreRelease）** を担うアンブレラリポジトリです。
+<p align="center">
+  <a href="https://suzumemcp.dttjp.com">🌐 公式サイト</a> ・
+  <a href="https://github.com/SuzumeMCP">♡ GitHub Organization</a> ・
+  <a href="https://github.com/SuzumeMCP/suzumemcp/releases">🎁 Releases</a> ・
+  <a href="https://github.com/SuzumeMCP/plugins">🧸 Plugins</a>
+</p>
 
-- 公式サイト: <https://suzumemcp.dttjp.com>
-- Organization: <https://github.com/SuzumeMCP>
-- アーキテクチャ仕様: [`docs/architecture.md`](docs/architecture.md)
-- API の Single Source of Truth: [`api/README.md`](api/README.md)
+> 🏠 **SuzumeMCP** の総合案内・仕様・**統合リリース窓口（Stable / PreRelease）** を担うアンブレラリポジトリです。
+>
+> ✨ *MCP を、どの端末からでも。* — ただいま初回リリースの準備中だよ ♪
 
-## リポジトリ構成
+## 🧭 クイックリンク
+
+- 🌐 公式サイト: <https://suzumemcp.dttjp.com>
+- ♡ Organization: <https://github.com/SuzumeMCP>
+- 📚 アーキテクチャ仕様: [`docs/architecture.md`](docs/architecture.md)
+- 🗂️ API の Single Source of Truth: [`api/README.md`](api/README.md)
+
+## 🏠 リポジトリ構成
 
 | リポジトリ | 役割 |
 | :--- | :--- |
 | [`SuzumeMCP/.github`](https://github.com/SuzumeMCP/.github) | Org プロフィール（`profile/README.md`）と共通 Issue/PR テンプレート |
-| **`SuzumeMCP/suzumemcp`**（このリポジトリ） | 総合案内・仕様・統合リリース（全バイナリ・`.deb`・`.rpm`・`.apk`・`.exe` の実体保管庫） |
-| [`SuzumeMCP/core`](https://github.com/SuzumeMCP/core) | コアエンジン・共通プロトコル実装（予定: Go） |
-| [`SuzumeMCP/web`](https://github.com/SuzumeMCP/web) | WebUI クライアント |
-| [`SuzumeMCP/plugins`](https://github.com/SuzumeMCP/plugins) | 公式＆コミュニティプラグインのレジストリ（`registry.json`） |
-| [`SuzumeMCP/suzumemcp.github.io`](https://github.com/SuzumeMCP/suzumemcp.github.io) | LP・ドキュメントサイト・自動更新 JSON（`/update/*.json`） |
-| [`SuzumeMCP/apt`](https://github.com/SuzumeMCP/apt) | APT のメタデータ（`Packages.gz`, `InRelease`）と公開鍵（`/apt/` にマウント） |
-| [`SuzumeMCP/rpm`](https://github.com/SuzumeMCP/rpm) | DNF/RPM のメタデータ（`repodata/`）と公開鍵（`/rpm/` にマウント） |
+| 🏠 **`SuzumeMCP/suzumemcp`**（このリポジトリ） | 総合案内・仕様・統合リリース（全バイナリ・`.deb`・`.rpm`・`.apk`・`.exe` の実体保管庫） |
+| 💎 [`SuzumeMCP/core`](https://github.com/SuzumeMCP/core) | コアエンジン・共通プロトコル実装（予定: Go） |
+| 🫧 [`SuzumeMCP/web`](https://github.com/SuzumeMCP/web) | WebUI クライアント |
+| 🧸 [`SuzumeMCP/plugins`](https://github.com/SuzumeMCP/plugins) | 公式＆コミュニティプラグインのレジストリ（`registry.json`） |
+| 🌐 [`SuzumeMCP/suzumemcp.github.io`](https://github.com/SuzumeMCP/suzumemcp.github.io) | LP・ドキュメントサイト・自動更新 JSON（`/update/*.json`） |
+| 🎀 [`SuzumeMCP/apt`](https://github.com/SuzumeMCP/apt) | APT のメタデータ（`Packages.gz`, `InRelease`）と公開鍵（`/apt/` にマウント） |
+| 🍬 [`SuzumeMCP/rpm`](https://github.com/SuzumeMCP/rpm) | DNF/RPM のメタデータ（`repodata/`）と公開鍵（`/rpm/` にマウント） |
 
-> `android` / `apple` / `browser` / `plugin-*` リポジトリは、開発開始時に追加します。Homebrew tap・AUR はそれぞれ専用リポジトリ／`aur.archlinux.org` で管理します。
+> 📝 `android` / `apple` / `browser` / `plugin-*` リポジトリは、開発開始時に追加します。Homebrew tap・AUR はそれぞれ専用リポジトリ／`aur.archlinux.org` で管理します。
 
-## 3段階リリース階層ポリシー
+## 🎁 3段階リリース階層ポリシー
 
 | 階層 | 公開場所 | 対象 | 配布 |
 | :--- | :--- | :--- | :--- |
@@ -34,9 +46,9 @@
 | **2. 準安定版（PreRelease）** | このリポジトリの Pre-release（例: `v1.1.0-rc.1`） | 新機能テスト用の先行統合ビルド | 自動更新（PreRelease）・APT（prerelease）・DNF（prerelease）・AUR（`suzumemcp-beta-bin`） |
 | **3. 実験版・開発版（Alpha / Nightly）** | 各個別リポジトリの Releases（例: `core` の `v1.1.0-alpha.1`） | 単体コンポーネントの実験ビルド | 手動ダウンロードのみ（自動更新・パッケージリポジトリには流さない） |
 
-> リダイレクト・直リンク先には `releases/latest/` を使わず、必ずタグ名を含む `releases/download/<tag>/` を使用します（PreRelease 対応および APT の SHA256 ハッシュ整合のため）。
+> ⚠️ リダイレクト・直リンク先には `releases/latest/` を使わず、必ずタグ名を含む `releases/download/<tag>/` を使用します（PreRelease 対応および APT の SHA256 ハッシュ整合のため）。
 
-## 配布エンドポイント
+## 🌐 配布エンドポイント
 
 | パス | 配信元 |
 | :--- | :--- |
@@ -49,7 +61,7 @@
 
 `.deb` / `.rpm` の実体はこのリポジトリの Releases に置きます。RPM は `createrepo_c --location-prefix` により Releases を直リンクし、`.rpm` パッケージ本体への GPG 署名（`rpm --addsign`）を必須とします。
 
-## 自動更新 JSON のスキーマ
+## 📦 自動更新 JSON のスキーマ
 
 `https://suzumemcp.dttjp.com/update/stable.json` / `prerelease.json` は次の形です（`url` はすべて GitHub Releases のアセット直リンク）:
 
@@ -70,7 +82,7 @@
 
 PreRelease チャンネルのクライアントは `prerelease.json` と `stable.json` の両方を確認し、SemVer 比較で新しい方を採用します（`rc` から正式版へ自動移行できるようにするため）。
 
-## このリポジトリのファイル
+## 🗂️ このリポジトリのファイル
 
 | パス | 内容 |
 | :--- | :--- |
@@ -79,6 +91,6 @@ PreRelease チャンネルのクライアントは `prerelease.json` と `stable
 | [`release-manifest.json`](release-manifest.json) | 統合リリース時のバージョン／チャンネル／コンポーネント SHA を記録するテンプレート |
 | `LICENSE` | MIT（Copyright 2026 SuzumeMCP Contributors） |
 
-## ライセンス
+## 📜 ライセンス
 
 MIT — Copyright (c) 2026 SuzumeMCP Contributors
