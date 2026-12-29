@@ -30,4 +30,5 @@
 
 - アーキテクチャ仕様: [`../docs/architecture.md`](../docs/architecture.md)
 - コントリビューションガイド: <https://github.com/SuzumeMCP/.github/blob/main/CONTRIBUTING.md>
-- ライセンス: MIT（Copyright 2026 SuzumeMCP Contributors）
+- ライセンス: Apache License 2.0（Copyright 2026 SuzumeMCP Contributors） — [`LICENSE`](../LICENSE)・[`NOTICE`](../NOTICE)。
+- SuzumeMCP は **セルフホスト専用** です。公式のクラウド版・ホスト版・SaaS 版はありません。

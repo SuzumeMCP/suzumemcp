@@ -3,67 +3,75 @@
 </p>
 
 <h1 align="center">SuzumeMCP</h1>
-<p align="center"><b>🏠 suzumemcp — 総合案内・アーキテクチャ仕様・API 定義・統合リリース窓口（Stable / PreRelease）</b></p>
+<p align="center"><b>🏠 suzumemcp — Overview, architecture spec, API definitions, and the integrated release hub (Stable / PreRelease)</b></p>
 
 <p align="center">
-  <a href="https://suzumemcp.dttjp.com">🌐 公式サイト</a> ・
+  <a href="https://suzumemcp.dttjp.com">🌐 Official site</a> ・
   <a href="https://github.com/SuzumeMCP">♡ GitHub Organization</a> ・
   <a href="https://github.com/SuzumeMCP/suzumemcp/releases">🎁 Releases</a> ・
   <a href="https://github.com/SuzumeMCP/plugins">🧸 Plugins</a>
 </p>
 
-> 🏠 **SuzumeMCP** の総合案内・仕様・**統合リリース窓口（Stable / PreRelease）** を担うアンブレラリポジトリです。
+<p align="center">
+  <b>English</b> ・ <a href="README.ja.md">日本語</a>
+</p>
+
+> 🏠 This is the umbrella repository for **SuzumeMCP**: the project overview, specifications, and the **integrated release hub (Stable / PreRelease)**.
 >
-> ✨ *MCP を、どの端末からでも。* — ただいま初回リリースの準備中だよ ♪
+> ✨ *MCP, from any device.* — First release coming soon ♪
 
-## 🧭 クイックリンク
+> 🚧 **SuzumeMCP is self-hosted only.** There is NO official cloud, hosted, or SaaS edition. See the "Self-hosted only" section below and [NOTICE](NOTICE) for the trademark terms.
 
-- 🌐 公式サイト: <https://suzumemcp.dttjp.com>
+## 🧭 Quick links
+
+- 🌐 Official site: <https://suzumemcp.dttjp.com>
 - ♡ Organization: <https://github.com/SuzumeMCP>
-- 📚 アーキテクチャ仕様: [`docs/architecture.md`](docs/architecture.md)
-- 🗂️ API の Single Source of Truth: [`api/README.md`](api/README.md)
+- 📚 Architecture spec: [`docs/architecture.md`](docs/architecture.md)
+- 🗂️ API Single Source of Truth: [`api/README.md`](api/README.md)
 
-## 🏠 リポジトリ構成
+## 🏠 Repository layout
 
-| リポジトリ | 役割 |
+| Repository | Role |
 | :--- | :--- |
-| [`SuzumeMCP/.github`](https://github.com/SuzumeMCP/.github) | Org プロフィール（`profile/README.md`）と共通 Issue/PR テンプレート |
-| 🏠 **`SuzumeMCP/suzumemcp`**（このリポジトリ） | 総合案内・仕様・統合リリース（全バイナリ・`.deb`・`.rpm`・`.apk`・`.exe` の実体保管庫） |
-| 💎 [`SuzumeMCP/core`](https://github.com/SuzumeMCP/core) | コアエンジン・共通プロトコル実装（予定: Go） |
-| 🫧 [`SuzumeMCP/web`](https://github.com/SuzumeMCP/web) | WebUI クライアント |
-| 🧸 [`SuzumeMCP/plugins`](https://github.com/SuzumeMCP/plugins) | 公式＆コミュニティプラグインのレジストリ（`registry.json`） |
-| 🌐 [`SuzumeMCP/suzumemcp.github.io`](https://github.com/SuzumeMCP/suzumemcp.github.io) | LP・ドキュメントサイト・自動更新 JSON（`/update/*.json`） |
-| 🎀 [`SuzumeMCP/apt`](https://github.com/SuzumeMCP/apt) | APT のメタデータ（`Packages.gz`, `InRelease`）と公開鍵（`/apt/` にマウント） |
-| 🍬 [`SuzumeMCP/rpm`](https://github.com/SuzumeMCP/rpm) | DNF/RPM のメタデータ（`repodata/`）と公開鍵（`/rpm/` にマウント） |
+| [`SuzumeMCP/.github`](https://github.com/SuzumeMCP/.github) | Organization profile (`profile/README.md`) and shared Issue / PR templates |
+| 🏠 **`SuzumeMCP/suzumemcp`** (this repository) | Overview, specs, and integrated releases (the storage location for all binaries and `.deb` / `.rpm` / `.apk` / `.exe` artifacts) |
+| 💎 [`SuzumeMCP/core`](https://github.com/SuzumeMCP/core) | Core engine and shared protocol implementation (Go planned) |
+| 🫧 [`SuzumeMCP/web`](https://github.com/SuzumeMCP/web) | WebUI client |
+| 🧸 [`SuzumeMCP/plugins`](https://github.com/SuzumeMCP/plugins) | Registry of official and community plugins (`registry.json`) |
+| 🌐 [`SuzumeMCP/suzumemcp.github.io`](https://github.com/SuzumeMCP/suzumemcp.github.io) | Landing page, documentation site, and auto-update JSON (`/update/*.json`) |
+| 🎀 [`SuzumeMCP/apt`](https://github.com/SuzumeMCP/apt) | APT metadata (`Packages.gz`, `InRelease`) and public key (mounted at `/apt/`) |
+| 🍬 [`SuzumeMCP/rpm`](https://github.com/SuzumeMCP/rpm) | DNF/RPM metadata (`repodata/`) and public key (mounted at `/rpm/`) |
 
-> 📝 `android` / `apple` / `browser` / `plugin-*` リポジトリは、開発開始時に追加します。Homebrew tap・AUR はそれぞれ専用リポジトリ／`aur.archlinux.org` で管理します。
+> 📝 The `android` / `apple` / `browser` / `plugin-*` repositories will be added when development starts. Homebrew tap and AUR are managed in their own repositories / `aur.archlinux.org`.
 
-## 🎁 3段階リリース階層ポリシー
+## 🎁 Three-tier release policy
 
-| 階層 | 公開場所 | 対象 | 配布 |
+| Tier | Published where | Target | Distribution |
 | :--- | :--- | :--- | :--- |
-| **1. 安定版（Stable）** | このリポジトリの通常 Release（例: `v1.0.0`） | 全コンポーネントの整合性が取れた一般向け正式版 | 自動更新（Stable）・APT（stable）・DNF（stable）・AUR（`suzumemcp-bin`） |
-| **2. 準安定版（PreRelease）** | このリポジトリの Pre-release（例: `v1.1.0-rc.1`） | 新機能テスト用の先行統合ビルド | 自動更新（PreRelease）・APT（prerelease）・DNF（prerelease）・AUR（`suzumemcp-beta-bin`） |
-| **3. 実験版・開発版（Alpha / Nightly）** | 各個別リポジトリの Releases（例: `core` の `v1.1.0-alpha.1`） | 単体コンポーネントの実験ビルド | 手動ダウンロードのみ（自動更新・パッケージリポジトリには流さない） |
+| **1. Stable** | Normal Releases of this repository (e.g. `v1.0.0`) | Official release with all components aligned | Auto-update (Stable) · APT (stable) · DNF (stable) · AUR (`suzumemcp-bin`) |
+| **2. PreRelease** | Pre-releases of this repository (e.g. `v1.1.0-rc.1`) | Integrated preview builds for testing new features | Auto-update (PreRelease) · APT (prerelease) · DNF (prerelease) · AUR (`suzumemcp-beta-bin`) |
+| **3. Alpha / Nightly** | Releases of each individual repository (e.g. `core` `v1.1.0-alpha.1`) | Experimental builds of a single component | Manual download only (never sent to auto-update or package repositories) |
 
-> ⚠️ リダイレクト・直リンク先には `releases/latest/` を使わず、必ずタグ名を含む `releases/download/<tag>/` を使用します（PreRelease 対応および APT の SHA256 ハッシュ整合のため）。
+> ⚠️ Redirects and direct links must never use `releases/latest/`; always use `releases/download/<tag>/` including the tag name (for PreRelease support and APT SHA256 hash consistency).
 
-## 🌐 配布エンドポイント
+## 🌐 Distribution endpoints
 
-| パス | 配信元 |
+| Path | Served by |
 | :--- | :--- |
-| `https://suzumemcp.dttjp.com/` | GitHub Pages（`SuzumeMCP/suzumemcp.github.io`） |
-| `https://suzumemcp.dttjp.com/update/stable.json` | GitHub Pages（自動更新・Stable チャンネル） |
-| `https://suzumemcp.dttjp.com/update/prerelease.json` | GitHub Pages（自動更新・PreRelease チャンネル） |
-| `https://suzumemcp.dttjp.com/apt/dists/*`, `/apt/gpg.key` | GitHub Pages（`SuzumeMCP/apt`） |
-| `https://suzumemcp.dttjp.com/apt/pool/*` | Cloudflare Redirect Rule（302）→ `https://github.com/SuzumeMCP/suzumemcp/releases/download/<tag>/<file>` |
-| `https://suzumemcp.dttjp.com/rpm/stable/repodata/*`, `/rpm/prerelease/repodata/*`, `/rpm/gpg.key` | GitHub Pages（`SuzumeMCP/rpm`） |
+| `https://suzumemcp.dttjp.com/` | GitHub Pages (`SuzumeMCP/suzumemcp.github.io`) |
+| `https://suzumemcp.dttjp.com/update/stable.json` | GitHub Pages (auto-update, Stable channel) |
+| `https://suzumemcp.dttjp.com/update/prerelease.json` | GitHub Pages (auto-update, PreRelease channel) |
+| `https://suzumemcp.dttjp.com/apt/dists/*`, `/apt/gpg.key` | GitHub Pages (`SuzumeMCP/apt`) |
+| `https://suzumemcp.dttjp.com/apt/pool/*` | Cloudflare Redirect Rule (302) → `https://github.com/SuzumeMCP/suzumemcp/releases/download/<tag>/<file>` |
+| `https://suzumemcp.dttjp.com/rpm/stable/repodata/*`, `/rpm/prerelease/repodata/*`, `/rpm/gpg.key` | GitHub Pages (`SuzumeMCP/rpm`) |
 
-`.deb` / `.rpm` の実体はこのリポジトリの Releases に置きます。RPM は `createrepo_c --location-prefix` により Releases を直リンクし、`.rpm` パッケージ本体への GPG 署名（`rpm --addsign`）を必須とします。
+> 📌 **Current status (as of 2026-12-29):** the APT/RPM metadata and public keys (`gpg.key`) are placed on the `gh-pages` branches of `SuzumeMCP/apt` and `SuzumeMCP/rpm` when the first release is published. Nothing has been published yet, so `/apt/gpg.key`, `/rpm/gpg.key`, and their GitHub raw links do not resolve yet.
 
-## 📦 自動更新 JSON のスキーマ
+The `.deb` / `.rpm` artifacts themselves are stored in this repository's Releases. RPM metadata is generated with `createrepo_c --location-prefix` to link directly to Releases, and `.rpm` packages must be GPG-signed (`rpm --addsign`).
 
-`https://suzumemcp.dttjp.com/update/stable.json` / `prerelease.json` は次の形です（`url` はすべて GitHub Releases のアセット直リンク）:
+## 📦 Auto-update JSON schema
+
+`https://suzumemcp.dttjp.com/update/stable.json` / `prerelease.json` have the following shape (every `url` is a direct GitHub Releases asset link):
 
 ```json
 {
@@ -80,17 +88,35 @@
 }
 ```
 
-PreRelease チャンネルのクライアントは `prerelease.json` と `stable.json` の両方を確認し、SemVer 比較で新しい方を採用します（`rc` から正式版へ自動移行できるようにするため）。
+A PreRelease channel client checks both `prerelease.json` and `stable.json` and adopts the newer one by SemVer comparison (so it can migrate automatically from an `rc` to the final release).
 
-## 🗂️ このリポジトリのファイル
+## 🗂️ Files in this repository
 
-| パス | 内容 |
+| Path | Contents |
 | :--- | :--- |
-| [`docs/architecture.md`](docs/architecture.md) | プロジェクト構成・リリース・配布アーキテクチャ確定仕様 |
-| [`api/README.md`](api/README.md) | `api/openapi.yaml` と `api/mcp-tools.json`（API の Single Source of Truth）について |
-| [`release-manifest.json`](release-manifest.json) | 統合リリース時のバージョン／チャンネル／コンポーネント SHA を記録するテンプレート |
-| `LICENSE` | MIT（Copyright 2026 SuzumeMCP Contributors） |
+| [`docs/architecture.md`](docs/architecture.md) | Confirmed specification of the project structure, releases, and distribution architecture |
+| [`api/README.md`](api/README.md) | About `api/openapi.yaml` and `api/mcp-tools.json` (the API Single Source of Truth) |
+| [`release-manifest.json`](release-manifest.json) | Template recording versions / channels / component SHAs for integrated releases |
+| [`LICENSE`](LICENSE) | Apache License 2.0 (verbatim official English text) |
+| [`NOTICE`](NOTICE) | Copyright notice and the Apache 2.0 §6 trademark / no-official-hosted-service notice |
+| [`README.md`](README.md) | This file (English) |
+| [`README.ja.md`](README.ja.md) | Japanese README (日本語) |
 
-## 📜 ライセンス
+## 🐤 Self-hosted only
 
-MIT — Copyright (c) 2026 SuzumeMCP Contributors
+SuzumeMCP is **self-hosted software**. There is **no official cloud, hosted, or managed SaaS edition** of SuzumeMCP, and the SuzumeMCP Organization does not operate or endorse any third-party hosted service that uses the SuzumeMCP name.
+
+- ✅ Running SuzumeMCP on your own servers, modifying it, embedding it in your own products, or offering it to your own customers or employees is welcome under the Apache License 2.0 — including use by reputable companies.
+- ⚠️ If you run a service based on SuzumeMCP, do not present it as an official SuzumeMCP service or imply endorsement, partnership, or affiliation.
+- 🚫 Under **Apache License 2.0 Section 6**, the "SuzumeMCP" name, wordmark, and logos may not be used in the name, domain, or branding of a hosted service, or in claims of official endorsement / affiliation, without prior written permission. See [NOTICE](NOTICE).
+
+## 🤝 Contributing
+
+- [Contributing guide](https://github.com/SuzumeMCP/.github/blob/main/CONTRIBUTING.md)
+- [Support](https://github.com/SuzumeMCP/.github/blob/main/SUPPORT.md)
+- [Security policy](https://github.com/SuzumeMCP/.github/blob/main/SECURITY.md) (report vulnerabilities privately, not in Issues)
+- [Code of Conduct](https://github.com/SuzumeMCP/.github/blob/main/CODE_OF_CONDUCT.md)
+
+## 📜 License
+
+**Apache License 2.0** — Copyright 2026 SuzumeMCP Contributors. See [LICENSE](LICENSE) and [NOTICE](NOTICE).

@@ -59,6 +59,8 @@
 
 ※重要: GitHub Releases へのリダイレクト・直リンク先には `releases/latest/` を使わず、必ずタグ名を含む `releases/download/<tag>/` を使用すること（PreRelease対応およびAPTのSHA256ハッシュ整合防止のため）。
 
+※公開鍵 `gpg.key`（`https://suzumemcp.dttjp.com/apt/gpg.key`・`/rpm/gpg.key` および GitHub 直リンク）とパッケージメタデータは、初回リリース公開時に `SuzumeMCP/apt`・`SuzumeMCP/rpm` の `gh-pages` ブランチへ配置する。それまでは未配置のため取得できない（2026-12-29 時点では HTTP 404）。
+
 ## 6. バイナリ内蔵自動更新の仕様
 
 * **参照エンドポイント**:
@@ -111,3 +113,9 @@
   * **バージョン表記変換ルール（重要）**: AURの `pkgver` 仕様上ハイフン（`-`）が使用できないため、Gitタグ（例: `v1.2.3-rc.4`）から先頭の `v` を除いた上で **ハイフンを除去（またはアンダースコア変換）して `pkgver=1.2.3rc.4`（または `1.2.3rc4`）** に変換する。
   * ダウンロードURL（`source`）側で元のGitタグを参照できるよう、`PKGBUILD` 内に `_tag="v1.2.3-rc.4"` のような専用変数を定義して `https://github.com/SuzumeMCP/suzumemcp/releases/download/${_tag}/...` を指すようにする。
   * リリース時の GitHub Actions から `PKGBUILD` と `.SRCINFO` の `_tag` / `pkgver` / `sha256sums` を自動更新してAURへpushする。
+
+## 8. ライセンス・商標
+
+* SuzumeMCP の全リポジトリ（`.github` / `suzumemcp` / `core` / `web` / `plugins` / `suzumemcp.github.io` / `apt` / `rpm`）は **Apache License 2.0**（Copyright 2026 SuzumeMCP Contributors）で公開する。
+* 商標および無断ホスティングサービスに関する注意は、各リポジトリの [`NOTICE`](../NOTICE) に記載する（Apache License 2.0 第6条に基づく）。
+* SuzumeMCP は **セルフホスト専用** であり、公式のクラウド版・ホスト版・SaaS 版は存在しない。
