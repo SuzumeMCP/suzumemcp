@@ -7,12 +7,12 @@
   "published_at": null,
   "release_notes_url": null,
   "components": {
-    "core": {
+    "server": {
       "version": null,
       "commit": null,
       "sha256": null
     },
-    "web": {
+    "console-web": {
       "version": null,
       "commit": null,
       "sha256": null
