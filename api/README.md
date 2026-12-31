@@ -1,32 +1,11 @@
-# API — Single Source of Truth
+# API 定義の移転先（ポインタ）
 
-この `api/` ディレクトリは、SuzumeMCP の API 定義の **Single Source of Truth（唯一の正）** です。ここで管理する定義を各リポジトリ（`server` / `console-web` / `console-cli` / Nodes 向け SDK など）へ同期します。
+この `api/` ディレクトリに置いていた API 定義は、`server` リポジトリの [`server/docs/`](https://github.com/SuzumeMCP/server/tree/main/docs) に移りました。ここには定義ファイルはありません。
 
-## 置くファイル
-
-| ファイル | 内容 |
-| :--- | :--- |
-| `api/openapi.yaml` | HTTP API（管理 API・更新情報・その他エンドポイント）の OpenAPI 3.x 定義 |
-| `api/mcp-tools.json` | MCP ツール定義（ツール名・説明・入力スキーマ・出力スキーマ）の機械可読な一覧 |
-
-## 原則
-
-1. **ここが正** — `server` / `console-web` / `console-cli` などの実装やドキュメントは、この `api/` の定義を正として生成・同期されます。実装側を先に変えてここを放置しないでください。
-2. **後方互換を壊さない** — 破壊的変更はバージョンを上げ、移行手順を Pull Request と `docs/architecture.md` に記載します。
-3. **同期の仕組み** — `main` の更新を起点に CI で同期（生成物の Pull Request・検証）を行います。生成物を手で編集しないでください。
-4. **シークレットを書かない** — 例やスキーマのデフォルト値にトークン・実在の URL 認証情報を含めないでください。
-5. **名前の一貫性** — ツール名・フィールド名・エラーコードは `mcp-tools.json` と `openapi.yaml` で揃え、変更履歴は Pull Request で確認できるようにします。
-
-## 変更の流れ
-
-1. このリポジトリで Issue を起票（API 変更の背景・互換性への影響）
-2. `api/openapi.yaml` / `api/mcp-tools.json` を更新する Pull Request を作成
-3. レビュー・CI 通過後、メンテナーがマージ
-4. 同期ワークフローが各リポジトリへ反映する
-
-## 関連リンク
-
-- アーキテクチャ仕様: [`../docs/architecture.md`](../docs/architecture.md)
+- **設計・API の正本**: [`server/docs/`](https://github.com/SuzumeMCP/server/tree/main/docs)（`suzumemcp-spec-v0.1.md`・`suzumemcp-spec-oauth-and-files.md`・`suzumemcp-errors-draft.md`・`suzumemcp-profile-schema-draft.json` など）
+- **Console API の定義**（`openapi-console.yaml`・SSE イベント定義）は `server` に置きます（専用リポジトリは作りません）。
+- **互換性ルール**: [`server/docs/suzumemcp-compatibility.md`](https://github.com/SuzumeMCP/server/blob/main/docs/suzumemcp-compatibility.md)
+- **配布・リリースアーキテクチャ**: [`../docs/architecture.md`](../docs/architecture.md)
 - コントリビューションガイド: <https://github.com/SuzumeMCP/.github/blob/main/CONTRIBUTING.md>
-- ライセンス: Apache License 2.0（Copyright 2026 SuzumeMCP Contributors） — [`LICENSE`](../LICENSE)・[`NOTICE`](../NOTICE)。
+- ライセンス: Apache License 2.0（Copyright 2026 SuzumeMCP Contributors） — [`LICENSE`](../LICENSE)・[`NOTICE`](../NOTICE)・[`TRADEMARK.md`](https://github.com/SuzumeMCP/.github/blob/main/TRADEMARK.md)
 - SuzumeMCP は **セルフホスト専用** です。公式のクラウド版・ホスト版・SaaS 版はありません。

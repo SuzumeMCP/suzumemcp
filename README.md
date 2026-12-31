@@ -4,7 +4,7 @@
 
 # suzumemcp
 
-<p align="center"><b>🏠 suzumemcp — Umbrella repository: overview, architecture spec, API Single Source of Truth, and the integrated release hub (Stable / PreRelease)</b></p>
+<p align="center"><b>🏠 suzumemcp — Umbrella repository: overview, release & distribution architecture, and the integrated release hub (Stable / PreRelease)</b></p>
 
 <p align="center">
   <a href="https://suzumemcp.dttjp.com">🌐 Official site</a> ・
@@ -18,18 +18,18 @@
   <b>English</b> ・ <a href="README.ja.md">日本語</a>
 </p>
 
-> 🏠 **suzumemcp** is the umbrella repository for **SuzumeMCP**: the project overview, the release and distribution architecture, the API Single Source of Truth, and the **integrated release hub (Stable / PreRelease)**.
+> 🏠 **suzumemcp** is the umbrella repository for **SuzumeMCP**: the project overview, the release and distribution architecture, and the **integrated release hub (Stable / PreRelease)**.
 >
 > ✨ *MCP, from any device.*
 
-> 🚧 **SuzumeMCP is self-hosted only.** There is NO official cloud, hosted, or SaaS edition. See the "Self-hosted only" section below and [NOTICE](NOTICE) for the trademark terms.
+> 🚧 **SuzumeMCP is self-hosted only.** There is NO official cloud, hosted, or SaaS edition. See the "Self-hosted only" section below and [TRADEMARK.md](https://github.com/SuzumeMCP/.github/blob/main/TRADEMARK.md) for the trademark terms.
 
 ## 🧭 Quick links
 
 - 🌐 Official site: <https://suzumemcp.dttjp.com>
 - ♡ Organization: <https://github.com/SuzumeMCP>
 - 📚 Architecture specifications: [`server/docs/`](https://github.com/SuzumeMCP/server/tree/main/docs) (authoritative) · [`docs/architecture.md`](docs/architecture.md) (project structure, releases, distribution)
-- 🗂️ API Single Source of Truth: [`api/README.md`](api/README.md)
+- 🧭 Compatibility rules: [`server/docs/suzumemcp-compatibility.md`](https://github.com/SuzumeMCP/server/blob/main/docs/suzumemcp-compatibility.md) · API definitions: [`server/docs/`](https://github.com/SuzumeMCP/server/tree/main/docs)
 - 📡 Protocol: [`SuzumeMCP/suzume-node-protocol`](https://github.com/SuzumeMCP/suzume-node-protocol)
 
 ## 🏠 Repository layout
@@ -37,12 +37,12 @@
 | Repository | Role |
 | :--- | :--- |
 | [`SuzumeMCP/.github`](https://github.com/SuzumeMCP/.github) | Organization profile (`profile/README.md`) and shared community health files, plus the organization conventions in `docs/` |
-| 🏠 **`SuzumeMCP/suzumemcp`** (this repository) | Overview, specifications, and integrated releases (the storage location for all binaries and `.deb` / `.rpm` / `.apk` / `.exe` artifacts) |
-| 💎 [`SuzumeMCP/server`](https://github.com/SuzumeMCP/server) | SuzumeMCP Server — Go engine, four Profiles (MCP / Admin / API / Board), and the authoritative specifications in `docs/` |
+| 🏠 **`SuzumeMCP/suzumemcp`** (this repository) | Overview, release & distribution architecture (`docs/architecture.md`), and integrated releases (the storage location for all binaries and `.deb` / `.rpm` / `.apk` / `.exe` artifacts) |
+| 💎 [`SuzumeMCP/server`](https://github.com/SuzumeMCP/server) | SuzumeMCP Server — Go engine, four Profiles (MCP / Console / API / Board), and the authoritative specifications in `docs/` |
 | 📡 [`SuzumeMCP/suzume-node-protocol`](https://github.com/SuzumeMCP/suzume-node-protocol) | Official Suzume Node Protocol specification and machine-readable schema bundle (`v0.2.0`) |
 | 🧩 [`SuzumeMCP/nodes`](https://github.com/SuzumeMCP/nodes) | Catalog registry of official and community Nodes (`registry.json`) |
 | 🎛️ [`SuzumeMCP/consoles`](https://github.com/SuzumeMCP/consoles) | Catalog of the administrative consoles — `console-web` and `console-cli` (`registry.json`) |
-| 🫧 [`SuzumeMCP/console-web`](https://github.com/SuzumeMCP/console-web) | Administrator WebUI / PWA (Admin Profile) |
+| 🫧 [`SuzumeMCP/console-web`](https://github.com/SuzumeMCP/console-web) | Administrator WebUI / PWA (Console Profile) |
 | ⌨️ [`SuzumeMCP/console-cli`](https://github.com/SuzumeMCP/console-cli) | `suzumectl` — GUI-free administrator CLI with cross-OS builds |
 | 🌐 [`SuzumeMCP/suzumemcp.github.io`](https://github.com/SuzumeMCP/suzumemcp.github.io) | Landing page, documentation site, and auto-update JSON (`/update/*.json`) |
 | 🎀 [`SuzumeMCP/apt`](https://github.com/SuzumeMCP/apt) | APT metadata (`Packages.gz`, `InRelease`) and public key (mounted at `/apt/`) |
@@ -96,8 +96,8 @@ A PreRelease channel client checks both `prerelease.json` and `stable.json` and 
 
 | Path | Contents |
 | :--- | :--- |
-| [`docs/architecture.md`](docs/architecture.md) | Specification of the project structure, releases, and distribution architecture |
-| [`api/README.md`](api/README.md) | About `api/openapi.yaml` and `api/mcp-tools.json` (the API Single Source of Truth) |
+| [`docs/architecture.md`](docs/architecture.md) | Release and distribution architecture (design & API source of truth: [`server/docs/`](https://github.com/SuzumeMCP/server/tree/main/docs)) |
+| [`api/README.md`](api/README.md) | Pointer to `server/docs/` (API definitions now live in the `server` repository) |
 | [`release-manifest.json`](release-manifest.json) | Manifest recording versions / channels / component SHAs for integrated releases |
 | [`LICENSE`](LICENSE) | Apache License 2.0 (verbatim official English text) |
 | [`NOTICE`](NOTICE) | Copyright notice and the Apache 2.0 §6 trademark / no-official-hosted-service notice |
@@ -114,13 +114,13 @@ A PreRelease channel client checks both `prerelease.json` and `stable.json` and 
 | Repository | Role |
 | :--- | :--- |
 | [`SuzumeMCP/.github`](https://github.com/SuzumeMCP/.github) | Organization profile and shared community health files (Issue / PR templates, security policy, contribution guide) |
-| [`SuzumeMCP/server`](https://github.com/SuzumeMCP/server) | SuzumeMCP Server — Go engine, four Profiles (MCP / Admin / API / Board), and the specifications in `docs/` |
+| [`SuzumeMCP/server`](https://github.com/SuzumeMCP/server) | SuzumeMCP Server — Go engine, four Profiles (MCP / Console / API / Board), and the specifications in `docs/` |
 | [`SuzumeMCP/suzume-node-protocol`](https://github.com/SuzumeMCP/suzume-node-protocol) | Official Suzume Node Protocol specification and machine-readable schema bundle (`v0.2.0`) |
 | [`SuzumeMCP/nodes`](https://github.com/SuzumeMCP/nodes) | Catalog registry of official and community Nodes (`registry.json`) |
 | [`SuzumeMCP/consoles`](https://github.com/SuzumeMCP/consoles) | Catalog of the administrative consoles — `console-web` and `console-cli` |
-| [`SuzumeMCP/console-web`](https://github.com/SuzumeMCP/console-web) | Administrator WebUI / PWA (Admin Profile) |
+| [`SuzumeMCP/console-web`](https://github.com/SuzumeMCP/console-web) | Administrator WebUI / PWA (Console Profile) |
 | [`SuzumeMCP/console-cli`](https://github.com/SuzumeMCP/console-cli) | `suzumectl` — GUI-free administrator CLI with cross-OS builds |
-| [`SuzumeMCP/suzumemcp`](https://github.com/SuzumeMCP/suzumemcp) | Umbrella repository: overview, architecture spec, API Single Source of Truth, and integrated Stable / PreRelease releases |
+| [`SuzumeMCP/suzumemcp`](https://github.com/SuzumeMCP/suzumemcp) | Umbrella repository: overview, release & distribution architecture, and integrated Stable / PreRelease releases |
 | [`SuzumeMCP/suzumemcp.github.io`](https://github.com/SuzumeMCP/suzumemcp.github.io) | Landing page, documentation site, and auto-update JSON (`/update/stable.json`, `/update/prerelease.json`) |
 | [`SuzumeMCP/apt`](https://github.com/SuzumeMCP/apt) | APT repository metadata and public key for Debian / Ubuntu (`/apt/`) |
 | [`SuzumeMCP/rpm`](https://github.com/SuzumeMCP/rpm) | DNF/RPM repository metadata and public key for Fedora / RHEL (`/rpm/`) |
@@ -144,7 +144,7 @@ SuzumeMCP is **self-hosted software**. There is **no official cloud, hosted, or 
 
 - ✅ Running SuzumeMCP on your own servers, modifying it, embedding it in your own products, or offering it to your own customers or employees is welcome under the Apache License 2.0 — including use by reputable companies.
 - ⚠️ If you run a service based on SuzumeMCP, do not present it as an official SuzumeMCP service or imply endorsement, partnership, or affiliation.
-- 🚫 Under **Apache License 2.0 Section 6**, the "SuzumeMCP" name, wordmark, and logos may not be used in the name, domain, or branding of a hosted service, or in claims of official endorsement / affiliation, without prior written permission. See [NOTICE](NOTICE).
+- 🚫 Under **Apache License 2.0 Section 6**, the "SuzumeMCP" name, wordmark, and logos may not be used in the name, domain, or branding of a hosted service, or in claims of official endorsement / affiliation, without prior written permission. See [TRADEMARK.md](https://github.com/SuzumeMCP/.github/blob/main/TRADEMARK.md) and [NOTICE](NOTICE).
 
 ## 📜 License
 
